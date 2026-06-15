@@ -1,0 +1,17 @@
+{
+  "name": "Corrida dos Bares - Inscrições",
+  "short_name": "Corrida dos Bares",
+  "description": "Sistema de cadastro e controle de pagamentos da Corrida dos Bares - Carolina, MA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#6b3fa0",
+  "theme_color": "#6b3fa0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
