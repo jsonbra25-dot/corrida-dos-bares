@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { Plus, Search, Trash2, Edit2, X, Check, Clock, Users, Wallet, Trophy, Beer, AlertTriangle, Loader2 } from "lucide-react";
+import { Plus, Search, Trash2, Edit2, X, Check, Clock, Users, Wallet, Trophy, Beer, AlertTriangle, Loader2, LogOut } from "lucide-react";
 import { supabase } from "./supabaseClient";
+import Login from "./Login";
 
 const SIZES = ["PP", "P", "M", "G", "GG", "XG"];
 
@@ -167,6 +168,7 @@ function ParticipantRow({ p, onEdit, onDelete, onToggleStatus }) {
 }
 
 export default function App() {
+  const [session, setSession] = useState(undefined);
   const [participants, setParticipants] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -177,8 +179,26 @@ export default function App() {
   const [editing, setEditing] = useState(null);
 
   useEffect(() => {
-    fetchParticipants();
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+    });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+
+    return () => listener.subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (session) {
+      fetchParticipants();
+    }
+  }, [session]);
+
+  async function handleLogout() {
+    await supabase.auth.signOut();
+  }
 
   async function fetchParticipants() {
     setLoading(true);
@@ -306,11 +326,31 @@ export default function App() {
     setShowForm(true);
   }
 
+  if (session === undefined) {
+    return (
+      <div className="app">
+        <div className="bg-dots" aria-hidden="true" />
+        <div className="empty-state full-page">
+          <Loader2 size={40} className="spin" />
+          <p style={{ color: "#fbeedc" }}>Carregando...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!session) {
+    return <Login />;
+  }
+
   return (
     <div className="app">
       <div className="bg-dots" aria-hidden="true" />
 
       <header className="header">
+        <button className="logout-btn" onClick={handleLogout} title="Sair">
+          <LogOut size={16} />
+          <span>Sair</span>
+        </button>
         <Logo />
         <div className="header-sub">
           <span className="edicao">2ª EDIÇÃO</span>

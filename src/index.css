@@ -50,6 +50,124 @@ body, .app {
   text-align: center;
 }
 
+.logout-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--creme);
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(255,255,255,0.22);
+}
+
+.empty-state.full-page {
+  min-height: 60vh;
+  justify-content: center;
+}
+
+/* Login page */
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--azul) 0%, var(--roxo) 55%, var(--roxo-escuro) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255,255,255,0.97);
+  border-radius: 22px;
+  padding: 32px 28px;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.login-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--roxo);
+  margin-bottom: 2px;
+}
+
+.login-sub {
+  color: #9b91ad;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 14px;
+  letter-spacing: 0.5px;
+}
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  border: 1.5px solid #ece6f7;
+  background: #faf8ff;
+  padding: 0 13px;
+}
+
+.input-icon svg {
+  color: #b3aac4;
+  flex-shrink: 0;
+}
+
+.input-icon input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--texto);
+  padding: 11px 0;
+}
+
+.login-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.login-hint {
+  font-size: 0.78rem;
+  color: #b3aac4;
+  margin: 14px 0 0;
+  line-height: 1.5;
+}
+
 .logo {
   display: flex;
   align-items: center;

@@ -25,6 +25,26 @@ qualquer dispositivo.
 
 ---
 
+## 1.1 Criar usuários da equipe organizadora (login)
+
+O sistema agora exige login para acessar e editar a lista de inscritos.
+
+1. No painel do Supabase, vá em **Authentication** > **Users**.
+2. Clique em **Add user** > **Create new user**.
+3. Preencha **email** e **password** (defina uma senha forte) para cada
+   pessoa da organização que terá acesso.
+4. Marque a opção **Auto Confirm User** (se disponível), para que o login
+   funcione imediatamente sem confirmação de e-mail.
+5. Repita para cada membro da equipe.
+
+Esses serão o e-mail e senha usados para entrar no sistema.
+
+> Se o login der erro de "e-mail não confirmado", vá em
+> **Authentication > Providers > Email** e desative **Confirm email**,
+> ou confirme manualmente o usuário criado.
+
+---
+
 ## 2. Configurar o projeto localmente
 
 1. Instale o [Node.js](https://nodejs.org) (versão 18 ou superior), se ainda não tiver.
